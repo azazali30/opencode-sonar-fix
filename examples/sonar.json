@@ -1,0 +1,9 @@
+{
+  "_comment_global": "If placed at ~/.config/opencode/sonar.json, provides defaults for ALL projects. chmod 600 it.",
+  "_comment_project": "If placed at <repo>/.opencode/sonar.json, keys here override the global file.",
+
+  "url": "https://sonarqube.mycompany.com",
+  "token": "squ_xxxxxxxxxxxx",
+  "projectKey": "myorg_my-repo",
+  "severities": "BLOCKER,CRITICAL,MAJOR"
+}
