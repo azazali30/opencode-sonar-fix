@@ -20,6 +20,8 @@ Comes with:
 
 Edit `~/.config/opencode/opencode.json` (create if missing):
 
+**Public (npm):**
+
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
@@ -27,7 +29,18 @@ Edit `~/.config/opencode/opencode.json` (create if missing):
 }
 ```
 
+**Pega internal (private GitHub repo):**
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": ["opencode-sonar-fix@git+https://github.com/Pega-GenAIEngineering/opencode-sonar-fix.git"]
+}
+```
+
 OpenCode will `bun install` the package automatically on next startup.
+For the private repo route, make sure your `gh auth` / git credentials
+can read `Pega-GenAIEngineering/opencode-sonar-fix`.
 
 ### 2. Install the `/sonar-fix` slash command
 
@@ -37,10 +50,21 @@ either approach:
 
 **Option A — one-liner (recommended):**
 
+Public mirror:
+
 ```bash
 mkdir -p ~/.config/opencode/commands && \
   curl -fsSL https://raw.githubusercontent.com/azazali30/opencode-sonar-fix/main/commands/sonar-fix.md \
   -o ~/.config/opencode/commands/sonar-fix.md
+```
+
+Pega internal mirror (uses `gh` auth):
+
+```bash
+mkdir -p ~/.config/opencode/commands && \
+  gh api repos/Pega-GenAIEngineering/opencode-sonar-fix/contents/commands/sonar-fix.md \
+    -H "Accept: application/vnd.github.raw" \
+  > ~/.config/opencode/commands/sonar-fix.md
 ```
 
 **Option B — copy from `node_modules`:**
